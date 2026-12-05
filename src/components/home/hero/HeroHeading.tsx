@@ -13,13 +13,13 @@ export default function HeroHeading() {
       }}
     >
       <HeroWord>Explore</HeroWord>{" "}
-      <HeroWord>The</HeroWord>{" "}
+      <HeroWord >The</HeroWord>{" "}
       <HeroWord gradient>Beauty</HeroWord>
 
       <br />
 
       <HeroWord>Of</HeroWord>{" "}
-      <HeroWord>Himalaya</HeroWord>
+      <HeroWord gradient>Himalaya</HeroWord>
     </h1>
   );
 }

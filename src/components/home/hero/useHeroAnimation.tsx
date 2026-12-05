@@ -34,7 +34,7 @@ export default function useHeroAnimation() {
           }
 
           // ---------- INTRO TIMELINE ----------
-          const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+          const tl = gsap.timeline({ defaults: { ease: "expo.out", delay: 2.0,  } });
 
           // 1. Video: rounded window se full-screen reveal
           tl.fromTo(
