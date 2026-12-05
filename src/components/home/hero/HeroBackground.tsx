@@ -11,7 +11,7 @@ export default function HeroBackground() {
       aria-hidden="true"
     >
       <source
-        src="/bg.mp4"
+        src="/bgg.mp4"
         type="video/mp4"
         media="(min-width: 768px)"
       />
