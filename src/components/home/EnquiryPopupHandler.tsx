@@ -4,7 +4,7 @@ import EnquiryModal from "./EnquiryModal"
 const EnquiryPopupHandler = () => {
   const [openModal, setOpenModal] = useState(false)
   const timerRef = useRef<NodeJS.Timeout | null>(null)
-  const delayRef = useRef(5000)
+  const delayRef = useRef(15000)
   useEffect(() => {
      const showPopup = () => {
       timerRef.current = setTimeout(() => {
