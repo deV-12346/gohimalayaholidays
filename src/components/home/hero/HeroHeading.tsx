@@ -8,7 +8,7 @@ export default function HeroHeading() {
       style={{
         fontSize: "clamp(2.6rem, 7vw, 5.5rem)",
         color: "#f0ecff",
-        textShadow: "0 2px 40px rgba(0,0,0,0.45)",
+        // textShadow: "0 2px 40px rgba(0,0,0,0.45)",
         letterSpacing: "-0.02em",
       }}
     >
