@@ -11,6 +11,7 @@ export async function proxy(req:NextRequest){
       return NextResponse.redirect(new URL("/sign-in",req.url))
     }
 }
+
 export const config = {
     matcher: [
     '/admin/:path*',

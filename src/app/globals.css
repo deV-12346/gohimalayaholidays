@@ -33,7 +33,12 @@
     padding-right: 1.25rem;
   }
 }
-
+.hero-video,
+.hero-word,
+.hero-slice,
+.hero-btn {
+  visibility: hidden;
+}
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);
