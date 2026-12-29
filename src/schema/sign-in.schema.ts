@@ -9,5 +9,5 @@ export const signinSchema = z.object({
     password:
     z.string()
     .min(8, "Password must be at least 8 characters")
-    .max(12,"Password should not be greater than 12 characters")
+    .max(18,"Password should not be greater than 18 characters")
 })
