@@ -37,7 +37,7 @@ export default function TrendingPackages() {
   }
 
   return (
-    <section className="bg-white w-full flex flex-col items-center px-2 sm:px-4  py-2">
+    <section className="bg-white w-full flex flex-col items-center px-4 py-2">
       <div className="w-full max-w-7xl">
         
         {/* Heading & Top CTA Section */}

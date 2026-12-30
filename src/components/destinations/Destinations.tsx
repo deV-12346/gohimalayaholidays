@@ -19,7 +19,7 @@ const DestinationsPage = () => {
   }
   const destinations: Destination[] = data?.destinations || [];
   return (
-    <main className="w-full bg-slate-50/50  px-6 py-4 min-h-screen flex justify-start
+    <main className="w-full bg-slate-50/50 px-4 sm:px-6 py-4 min-h-screen flex justify-start
     items-center flex-col">
     <div className="mx-auto w-full max-w-7xl">
       <div className="mx-auto w-full max-w-7xl mb-5">

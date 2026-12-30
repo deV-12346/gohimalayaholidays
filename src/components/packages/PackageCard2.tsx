@@ -7,7 +7,7 @@ import Image from "next/image"
 import Link from "next/link"
 const PackageCard2 = ({ pck }: { pck: Package }) => {
   return (
-    <div className="group rounded shadow-xs overflow-hidden bg-white w-full hover:border border-gray-300">
+    <div className="group rounded shadow-lg overflow-hidden bg-white w-full hover:border border-gray-300">
       <Link href={`/packages/${pck._id}`}>
         <div className="h-56 w-full overflow-hidden bg-slate-100 flex-shrink-0 relative">
           <motion.div
