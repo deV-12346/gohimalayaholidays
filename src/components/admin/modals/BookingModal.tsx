@@ -43,6 +43,11 @@ const startOfToday = () => {
   return d
 }
 
+const todayInputValue = () => new Date().toLocaleDateString("en-CA") // YYYY-MM-DD (local)
+
+const dateInputClass =
+  "relative block h-12 w-full rounded-xl border-slate-300 pr-12 text-black focus-visible:ring-2 focus-visible:ring-black/10 focus-visible:border-black [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:right-4 [&::-webkit-calendar-picker-indicator]:top-1/2 [&::-webkit-calendar-picker-indicator]:-translate-y-1/2 [&::-webkit-calendar-picker-indicator]:cursor-pointer"
+
 const getApiErrorMessage = (error: unknown, fallback: string) => {
   if (
     error &&
@@ -512,10 +517,10 @@ export function BookingModal({
                     <Input
                       id="dob"
                       type="date"
-                      max={startOfToday().toISOString().split("T")[0]}
+                      max={todayInputValue()}
                       aria-invalid={!!customerForm.formState.errors.dob}
                       aria-describedby="dob-error"
-                      className="h-12 rounded-xl border-slate-300 text-black focus-visible:ring-2 focus-visible:ring-black/10 focus-visible:border-black"
+                      className={dateInputClass}
                       {...customerForm.register("dob")}
                     />
                   </FormField>
@@ -559,10 +564,10 @@ export function BookingModal({
                     <Input
                       id="travelDate"
                       type="date"
-                      min={startOfToday().toISOString().split("T")[0]}
+                      min={todayInputValue()}
                       aria-invalid={!!customerForm.formState.errors.travelDate}
                       aria-describedby="travelDate-error"
-                      className="h-12 rounded-xl border-slate-300 text-black focus-visible:ring-2 focus-visible:ring-black/10 focus-visible:border-black"
+                      className={dateInputClass}
                       {...customerForm.register("travelDate")}
                     />
                   </FormField>

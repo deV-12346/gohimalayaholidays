@@ -40,7 +40,7 @@ const Page = ({ params }: PageProps) => {
           Package Not Found
         </h2>
         <p className="max-w-md text-center text-slate-600">
-          We couldn't retrieve the details for this trip.
+          We could not retrieve the details for this trip.
         </p>
       </div>
     );
