@@ -7,7 +7,7 @@ import Image from 'next/image'
 
 const PackageCard2 = ({ pck }: { pck: Package }) => {
   return (
-    <div className="rounded-md overflow-hidden bg-white w-full">
+    <div className="rounded overflow-hidden bg-white w-full hover:border border-gray-300">
       <div className="h-56 w-full overflow-hidden bg-slate-100 flex-shrink-0 relative">
         <motion.div
           whileHover={{ scale: 1.06 }}
@@ -27,8 +27,8 @@ const PackageCard2 = ({ pck }: { pck: Package }) => {
       </div>
 
       {/* now outside the image container */}
-      <div className='flex flex-col px-4 py-3'>
-        <h1 className='text-lg md:text-xl font-bold text-slate-900'>
+      <div className='flex flex-col px-1 py-2'>
+        <h1 className='text-lg md:text-xl font-bold text-slate-900 min-h-14 h-full'>
           {pck?.title}
         </h1>
         <div className='flex justify-between items-center mt-1'>

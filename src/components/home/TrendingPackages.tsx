@@ -6,6 +6,7 @@ import PackageCard from "../packages/PackageCard"
 import PackageCardSkeleton from "../layouts/packageSkeleton"
 import { useGetPackagesQuery } from "@/services/packages/packageApi"
 import Link from "next/link"
+import PackageCard2 from "../packages/PackageCard2"
 
 export default function TrendingPackages() {
   const {
@@ -20,7 +21,7 @@ export default function TrendingPackages() {
       isFetching,
       isError
     }) => ({
-      data: data?.packages ? data.packages.slice(0, 3) : [],
+      data: data?.packages ? data.packages.slice(0, 6) : [],
       isLoading,
       isFetching,
       isError
@@ -81,7 +82,7 @@ export default function TrendingPackages() {
         ) : (
           <div className=" grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 justify-items-center items-stretch w-full">
             {packages?.map((item) => (
-              <PackageCard key={item._id} item={item} />
+              <PackageCard2 key={item._id} pck={item} />
             ))}
           </div>
         )}

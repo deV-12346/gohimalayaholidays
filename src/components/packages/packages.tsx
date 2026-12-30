@@ -7,6 +7,7 @@ import PackageCardSkeleton from '../layouts/packageSkeleton'
 import { PackageX } from 'lucide-react'
 import { Button } from '../ui/button'
 import Link from 'next/link'
+import PackageCard2 from './PackageCard2'
 
 interface PackagesProps {
   destinationId?: string
@@ -24,7 +25,7 @@ const Packages = ({ destinationId }: PackagesProps) => {
     ? packages?.filter((pkg) => pkg?.destinationId?._id === destinationId)
     : packages
   return (
-    <div className="w-full bg-slate-50/50 px-6 py-4 min-h-screen flex flex-col 
+    <div className="w-full bg-slate-50/50 px-4 sm:px-6 py-4 min-h-screen flex flex-col 
     items-center">
       <div className="mx-auto w-full max-w-7xl mb-5">
         <motion.div
@@ -53,7 +54,8 @@ const Packages = ({ destinationId }: PackagesProps) => {
         ) : filteredPackages && filteredPackages.length > 0 ? (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 justify-items-center items-stretch w-full">
             {filteredPackages.map((item) => (
-              <PackageCard key={item._id} item={item} />
+              // <PackageCard key={item._id} item={item} />
+                <PackageCard2 key={item._id} pck={item} />
             ))}
           </div>
         ) : (

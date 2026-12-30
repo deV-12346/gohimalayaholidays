@@ -233,7 +233,7 @@ export function BookingModal({
   destinationId,
   basePricePerPerson,
 }: BookingModalProps) {
-  const [step, setStep] = useState<1 | 2>(2)
+  const [step, setStep] = useState<1 | 2>(1)
   const [customerDetails, setCustomerDetails] = useState<CustomerFormValues | null>(
     null,
   )

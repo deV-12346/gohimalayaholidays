@@ -82,8 +82,28 @@ export default function CreatePackageModal() {
   };
 
   const removeImage = (index: number) => {
-    setSelectedFiles(selectedFiles.filter((_, i) => i !== index));
+    const newFiles = selectedFiles.filter((_, i) => i !== index);
+    setSelectedFiles(newFiles);
     setImagePreviews(imagePreviews.filter((_, i) => i !== index));
+    setValue("packageImages", newFiles, { shouldValidate: true });
+  };
+
+  const showArrayError = (
+    name: "includedService" | "excludedService" | "placesCovered" | "itinerary"
+  ) => {
+    const error = (errors as any)[name];
+    if (!error) return null;
+
+    const message =
+      error.root?.message ||
+      error.message ||
+      (Array.isArray(error)
+        ? error.map((e: any) => e?.message || e?.description?.message).find(Boolean)
+        : undefined);
+
+    return message ? (
+      <p className="text-xs font-medium text-red-500">{message}</p>
+    ) : null;
   };
   
   console.log("errror",errors)
@@ -110,8 +130,6 @@ export default function CreatePackageModal() {
       .forEach((s)=>formData.append("includedService",s))
       getValues().excludedService.filter((service)=>service.trim())
       .forEach((s)=>formData.append("excludedService",s))
-      getValues().placesCovered.filter((place)=>place.trim())
-      .forEach((p)=>formData.append("placesCovered",p))
       getValues().placesCovered.filter((place)=>place.trim())
       .forEach((p)=>formData.append("placesCovered",p))
       getValues().itinerary.forEach((p)=>formData.append("itinerary",JSON.stringify(p)))
@@ -241,6 +259,12 @@ export default function CreatePackageModal() {
               <p className="mt-2 text-sm font-medium text-gray-700">Upload Images</p>
             </label>
 
+            {errors.packageImages && (
+              <p className="text-xs font-medium text-red-500">
+                {String(errors.packageImages.message)}
+              </p>
+            )}
+
             {imagePreviews.length > 0 && (
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
                 {imagePreviews.map((preview, index) => (
@@ -269,6 +293,7 @@ export default function CreatePackageModal() {
             placeholder="Include Service" 
             errors={errors}
           />
+          {showArrayError("includedService")}
 
           <DynamicInputFields
             control={control} 
@@ -278,6 +303,7 @@ export default function CreatePackageModal() {
             placeholder="Exclude Service" 
             errors={errors}
           />
+          {showArrayError("excludedService")}
       
           <DynamicInputFields 
             control={control} 
@@ -287,6 +313,7 @@ export default function CreatePackageModal() {
             errors={errors}
             placeholder="Place" 
           />
+          {showArrayError("placesCovered")}
 
           <DynamicInputFields 
             control={control} 
@@ -296,6 +323,7 @@ export default function CreatePackageModal() {
             placeholder="Days Description" 
             errors={errors}
           />
+          {showArrayError("itinerary")}
 
           <div className="flex gap-3 pt-4">
             <Button
