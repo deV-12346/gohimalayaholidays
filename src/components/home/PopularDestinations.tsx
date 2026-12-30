@@ -22,7 +22,7 @@ export default function PopularDestinations() {
     data?.destinations.slice(0, 4) || [];
   return (
     <section>
-      <div className="mx-auto max-w-7xl px-4  py-2">
+      <div className="mx-auto max-w-7xl px-2 sm:px-4  py-2">
 
         <motion.div
           initial={{ opacity: 0, y: 40 }}
