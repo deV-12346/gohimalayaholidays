@@ -51,7 +51,7 @@ const PackageCard2 = ({ pck }: { pck: Package }) => {
               <span>{pck?.duration - 1} Nights</span>
             </div>
           </div>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between border-t border-gray-400 mt-1 py-1">
             <span className="text-xs font-bold  tracking-wide text-slate-700 transition-colors ">
               Explore Package
             </span>
